@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  The extension's popup (extension/src/popup.ts): moe-mcp link status, the pairing code, the port setting,
+  「测试连接」 (fetches moe-mcp's /health from this document), 「解除配对」 and two lines of setup help.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>百模大战 · AI 辅助</title>
+    <style>
+      body { width: 300px; margin: 0; padding: 12px 14px; font: 13px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; color: #f3e6c8; background: #1d1712; }
+      h1 { margin: 0 0 8px; font-size: 15px; color: #f0c674; }
+      .status { margin: 0 0 6px; font-weight: 600; }
+      .status.ok { color: #7ee2a8; }
+      .status.wait { color: #f0c674; }
+      .status.off { color: #e88a7a; }
+      .code { margin: 4px 0 8px; padding: 8px; text-align: center; border: 1px solid #6b5332; border-radius: 6px; background: #2a2119; }
+      .code strong { display: block; font-size: 26px; letter-spacing: 6px; color: #5fe3ff; }
+      .problem { color: #e88a7a; }
+      .row { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
+      .row input { width: 80px; padding: 3px 5px; color: inherit; background: #2a2119; border: 1px solid #6b5332; border-radius: 4px; }
+      button { padding: 4px 10px; color: #1d1712; background: #f0c674; border: 0; border-radius: 4px; cursor: pointer; }
+      button.secondary { color: #f3e6c8; background: #4a3a28; }
+      .small { margin: 2px 0; font-size: 12px; color: #c8b89a; min-height: 1.5em; }
+      ol { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: #c8b89a; }
+      code { font-size: 11px; color: #5fe3ff; word-break: break-all; }
+    </style>
+  </head>
+  <body>
+    <h1>百模大战 · AI 辅助</h1>
+    <p id="status" class="status">…</p>
+    <div id="code-box" class="code" hidden>配对码<strong id="code"></strong>把它告诉你的 AI（它会调用 moe_pair）</div>
+    <p id="problem" class="problem" hidden></p>
+    <div class="row">
+      <label for="port">本地端口</label><input id="port" type="number" min="1" max="65535" /><button id="save" class="secondary">保存</button>
+    </div>
+    <div class="row"><button id="test">测试连接</button><button id="unpair" class="secondary">解除配对</button></div>
+    <p id="test-result" class="small"></p>
+    <ol>
+      <li>把本地程序加进 AI 工具（Claude Code）：<code>claude mcp add --scope user moe -- npx -y moe-mcp</code>；其他工具见游戏设置里的「AI 接入指南」</li>
+      <li>让 AI 开始（Claude Code：<code>/mcp__moe__play</code>），再在对局里点「AI 辅助」或「AI 提示」</li>
+    </ol>
+    <script src="popup.js"></script>
+  </body>
+</html>

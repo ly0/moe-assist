@@ -1,6 +1,8 @@
 <!doctype html>
 <!--
-  The extension's popup (extension/src/popup.ts): moe-mcp link status, the pairing code, the port setting,
+  The extension's popup (extension/src/popup.ts, what it shows: popupView in extension/src/common.ts): moe-mcp link
+  status, the pairing code, the parked note with 「改用这里」 (another install of this extension holds moe-mcp's link:
+  extension/src/link.ts) and, when a take-over was undone at once, the 0.1.0 note, the port setting,
   「测试连接」 (fetches moe-mcp's /health from this document), 「解除配对」 and two lines of setup help.
 -->
 <html lang="zh-CN">
@@ -16,6 +18,9 @@
       .status.off { color: #e88a7a; }
       .code { margin: 4px 0 8px; padding: 8px; text-align: center; border: 1px solid #6b5332; border-radius: 6px; background: #2a2119; }
       .code strong { display: block; font-size: 26px; letter-spacing: 6px; color: #5fe3ff; }
+      .parked { margin: 4px 0 8px; padding: 8px; font-size: 12px; color: #c8b89a; border: 1px solid #6b5332; border-radius: 6px; background: #2a2119; }
+      .parked p { margin: 0 0 6px; }
+      .parked .taken-back { margin: 6px 0 0; color: #f0c674; }
       .problem { color: #e88a7a; }
       .row { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
       .row input { width: 80px; padding: 3px 5px; color: inherit; background: #2a2119; border: 1px solid #6b5332; border-radius: 4px; }
@@ -30,6 +35,11 @@
     <h1>百模大战 · AI 辅助</h1>
     <p id="status" class="status">…</p>
     <div id="code-box" class="code" hidden>配对码<strong id="code"></strong>把它告诉你的 AI（它会调用 moe_pair）</div>
+    <div id="parked" class="parked" hidden>
+      <p>同一台电脑上，另一个 Chrome 用户（或另一个浏览器）里的本插件正在用 moe-mcp。moe-mcp 同时只接一个插件，所以这边先让着，不去抢。要在这边用，点「改用这里」，或在这边的对局里点「AI 辅助」或「AI 提示」；那边的游戏页面都关掉后，这边也会自动接上。</p>
+      <button id="takeover">改用这里</button>
+      <p id="taken-back" class="taken-back" hidden></p>
+    </div>
     <p id="problem" class="problem" hidden></p>
     <div class="row">
       <label for="port">本地端口</label><input id="port" type="number" min="1" max="65535" /><button id="save" class="secondary">保存</button>

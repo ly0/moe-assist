@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "百模大战 · AI 辅助",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "把你自己的 AI（Claude Code、Cursor、Codex 等 MCP 工具）接进你正在打的《百模大战》对局，经本机的 moe-mcp 转发。",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArvshXzDNGamXjnRLbyWqDkHMUpj7/biQdDgTtlyQjUtV06/r4hKAMlBcgEh+7fvZUJQFQwAKfg2ytpmSFLcJEhuWfvN07kRLCAdEz6PWo+atGJMJoFlxBmPbOomUryritR2rzmwcfQ1r2/t6Fk0tB/LK8MLTvjoHYuCnRgzw8HU7Hkbg17bMsp0NMssnBRjou+MQg+EVo3bXweb5H6S9/nWFzfS4ID3JiCysCexQ6nRR+VWzUNUJ7SGCaP1+7VGxTV24I1rMxaoCQVz6UOQ+xvm9fSJKxMRn4blI89Izfc4MQk7f+aZKiH5XU9ZfpeLL/O6W+RG7PYTeIvvNx56EPQIDAQAB",

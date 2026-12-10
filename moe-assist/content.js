@@ -13,6 +13,14 @@
   var TAB_PORT = "moe-assist-tab";
   var KEEPALIVE_MS = 2e4;
   var HELLO_ECHO_MS = 1e3;
+  var INTENT_BUTTONS = '[data-testid="assist-toggle"], [data-testid="assist-hint"]';
+  function isIntentClick(event) {
+    if (!event.isTrusted) return false;
+    const target = event.target;
+    if (typeof target !== "object" || target === null || typeof target.closest !== "function") return false;
+    const button = target.closest.call(target, INTENT_BUTTONS);
+    return typeof button === "object" && button !== null && button.disabled !== true;
+  }
   var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
   function pageMessage(data) {
     if (!isAssistEnvelope(data) || data.from !== "page") return null;
@@ -41,6 +49,7 @@
   var lastExtHelloAt = -Infinity;
   var lastStatus = null;
   var lastTask = null;
+  var watchingClicks = false;
   function toPage(body) {
     window.postMessage(toPageEnvelope(body), window.location.origin);
   }
@@ -59,9 +68,19 @@
     if (lastStatus) toWorker({ type: "page", msg: { type: "status", status: lastStatus } });
     if (lastTask) toWorker({ type: "page", msg: { type: "task", task: lastTask.task } });
   }
+  function onClick(event) {
+    if (ext?.companion === "disconnected" && isIntentClick(event)) toWorker({ type: "intent" });
+  }
+  function watchClicks(on) {
+    if (on === watchingClicks) return;
+    watchingClicks = on;
+    if (on) window.addEventListener("click", onClick, true);
+    else window.removeEventListener("click", onClick, true);
+  }
   function onWorker(msg) {
     if (msg.type === "ext") {
       ext = msg.ext;
+      watchClicks(ext.companion === "disconnected");
       helloPage();
       if (ext.companion === "connected") resend();
     } else if (msg.type === "toPage") {
@@ -83,6 +102,7 @@
       if (chrome.runtime?.id) {
         setTimeout(connect, 1e3);
       } else if (ext) {
+        watchClicks(false);
         ext = { version: ext.version, companion: "disconnected" };
         helloPage();
       }

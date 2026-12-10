@@ -54,6 +54,7 @@ AI 会一局接一局地打，每一局都要你自己点一次「AI 辅助」�
 | 已连接本地程序 moe-mcp | 一切就绪 |
 | 待配对：已连上 moe-mcp + 4 位配对码 | 把配对码告诉你的 AI |
 | 未连接本地程序（127.0.0.1:47615） | moe-mcp 没在运行：先启动你的 AI 工具（它会启动 moe-mcp） |
+| 已让给另一个 Chrome 用户 + 「改用这里」（工具栏图标上有个「让」字） | 同一台电脑上，另一个 Chrome 用户（或另一个浏览器）里的本插件正在用 moe-mcp，这边先让着，不去抢。要在这边用，点「改用这里」，或在这边的对局里点「AI 辅助」或「AI 提示」 |
 
 - **本地端口**：默认 47615。如果你给 moe-mcp 设置了别的端口（`--port` 或 `MOE_MCP_PORT`），这里改成一样的并点「保存」。
 - **测试连接**：直接访问本机 moe-mcp，看它是否在运行、是否已配对。
@@ -74,7 +75,12 @@ AI 会一局接一局地打，每一局都要你自己点一次「AI 辅助」�
 ## 常见问题
 
 - **对局里看不到「AI 辅助」按钮**：确认插件已启用，然后刷新游戏页面；匹配对局本来就没有这个按钮；群主关掉了的群聊里按钮是灰的。
-- **点了按钮提示「AI 辅助还没准备好」**：moe-mcp 没连上或还没配对，按提示操作，或看插件弹窗。
+- **点了按钮提示「AI 辅助还没准备好」**：moe-mcp 没连上或还没配对，按提示操作，或看插件弹窗。如果插件弹窗里写着「已让给另一个 Chrome 用户」（工具栏图标上有「让」字），这一下已经把连接换到了这边，关掉提示再点一次即可；详见下一条。
+- **插件装在两个 Chrome 用户（或两个浏览器）里**：moe-mcp 同一时间只连一个插件。
+  - 0.1.0 会两边互相顶掉：弹窗在「未连接本地程序」和已连接之间来回跳，AI 一直报 `The browser extension disconnected.`。两边都更新到 0.1.1 就好了；只更新一边时，还是 0.1.0 的那边会一直占着连接。
+  - 0.1.1 起，连接留在正在用的那边。另一边要连之前先问一下 moe-mcp，发现有人在用就让出来，不再去抢（只是打开弹窗看一眼，或者打开游戏页面，也不会抢）：它的弹窗显示「已让给另一个 Chrome 用户」，工具栏图标上有个「让」字。
+  - 想换到让出的那边：在那边的弹窗里点「改用这里」，或者直接在那边的对局里点「AI 辅助」或「AI 提示」——第一次会提示「AI 辅助还没准备好」，这时连接已经换过来了，再点一次就行。正在用的那边把游戏页面都关掉后，让出的那边（开着游戏页面或弹窗时）也会在 15 秒内自动接上。moe-mcp 退出后，让出的那边回到「未连接本地程序」。
+  - 点了「改用这里」又马上变回「已让给另一个 Chrome 用户」，弹窗还提示「另一边的插件可能还是旧版（0.1.0）」：那边还是 0.1.0，会马上把连接抢回去，把它也更新到 0.1.1。
 - **Chrome 提示关于开发者模式插件的警告**：这是 Chrome 对所有非应用商店插件的提醒，选择保留即可。公司或学校管理的浏览器可能禁止开发者模式，那就只能等应用商店版。
 - **能在手机上用吗**：不能，只支持电脑上的 Chrome 和 Edge（116 及以上）。
 - **安全吗**：moe-mcp 只监听 127.0.0.1、只接受本插件；插件只转发你开启了 AI 辅助的那一局里你自己看得到的信息，不读取昵称、存档 ID、登录状态和浏览记录。详见 [隐私说明](https://moe.instayou.cn/privacy/ai-assist.html)。
@@ -88,4 +94,4 @@ AI 会一局接一局地打，每一局都要你自己点一次「AI 辅助」�
 
 A Chrome / Edge extension that lets your own AI (Claude Code, Codex, Cursor or any MCP client) play — or give hints in — the match you have open in the web card game 百模大战 · Mixture of Moe (https://moe.instayou.cn). It only relays: game page ⇄ extension ⇄ the local program [moe-mcp](https://www.npmjs.com/package/moe-mcp) on 127.0.0.1 ⇄ your AI tool.
 
-Install (until it is on the Chrome Web Store): download `moe-assist-<version>.zip` from [Releases](https://github.com/ly0/moe-assist/releases/latest), unzip it to a folder you will keep, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `moe-assist` folder (Edge: `edge://extensions`, **Developer mode**, **Load unpacked**). Reload the game page. Then add moe-mcp to your AI tool (Claude Code: `claude mcp add --scope user moe -- npx -y moe-mcp`, then `/mcp__moe__play`), tell it the 4-digit pairing code from the extension popup, and press 「AI 辅助」 or 「AI 提示」 in a match. To update, unzip the new version over the same folder and press **Reload** on the extension's card. Privacy: https://moe.instayou.cn/privacy/ai-assist.html
+Install (until it is on the Chrome Web Store): download `moe-assist-<version>.zip` from [Releases](https://github.com/ly0/moe-assist/releases/latest), unzip it to a folder you will keep, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `moe-assist` folder (Edge: `edge://extensions`, **Developer mode**, **Load unpacked**). Reload the game page. Then add moe-mcp to your AI tool (Claude Code: `claude mcp add --scope user moe -- npx -y moe-mcp`, then `/mcp__moe__play`), tell it the 4-digit pairing code from the extension popup, and press 「AI 辅助」 or 「AI 提示」 in a match. To update, unzip the new version over the same folder and press **Reload** on the extension's card. Installed in two Chrome profiles (or two browsers) on one computer: moe-mcp takes one extension at a time. Since 0.1.1 the link stays with the one using it: the other asks moe-mcp first and steps aside without kicking it (its popup says 「已让给另一个 Chrome 用户」, its toolbar icon shows 「让」). To switch, press 「改用这里」 in that popup, or 「AI 辅助」 / 「AI 提示」 in a match there (the first press shows the not-ready note and moves the link; press again); it also takes the link by itself once the other side closes its game tabs. 0.1.0 installs kept kicking each other off, and a 0.1.0 install grabs the link straight back (the popup then says so): update both. Privacy: https://moe.instayou.cn/privacy/ai-assist.html
